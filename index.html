@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            background-color: black;
+        }
+
+        .gradient {
+            background: linear-gradient(180deg, rgba(216, 172, 252, 1) 0%, rgba(230, 204, 224, 1) 100%);
+        }
+
+        /*********** Baseline, reset styles ***********/
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Removes default focus */
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        /******** Chrome, Safari, Opera and Edge Chromium styles ********/
+        /* slider track */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background-color: #bb00ff;
+            border-radius: 0.5rem;
+            height: 0.5rem;
+        }
+
+        /* slider thumb */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            /* Override default look */
+            appearance: none;
+            margin-top: -4px;
+            /* Centers thumb on the track */
+            background-color: #000000;
+            border-radius: 50%;
+            height: 1rem;
+            width: 1rem;
+        }
+
+        input[type="range"]:focus::-webkit-slider-thumb {
+            outline: 3px solid #000000;
+            outline-offset: 0.125rem;
+        }
+
+        /*********** Firefox styles ***********/
+        /* slider track */
+        input[type="range"]::-moz-range-track {
+            background-color: #bb00ff;
+            border-radius: 0.5rem;
+            height: 0.5rem;
+        }
+
+        /* slider thumb */
+        input[type="range"]::-moz-range-thumb {
+            background-color: #000000;
+            border: none;
+            /*Removes extra border that FF applies*/
+            border-radius: 50%;
+            height: 1rem;
+            width: 1rem;
+        }
+
+        input[type="range"]:focus::-moz-range-thumb {
+            outline: 3px solid #000000;
+            outline-offset: 0.125rem;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="h-[100vh] flex justify-center items-center">
+        <div class="w-[400px] h-[500px] gradient rounded-[20px] p-[40px] flex flex-col items-center justify-between">
+            <audio src="" id="mus"></audio>
+            <div id="audio">
+                <div class="text-center">
+                    <!-- <img src="https://play-lh.googleusercontent.com/JZLQjEK7vKSzJ9PX1kVqgWOT0-FrUiWSQmsQl9XtmShNyxDDLtOHCInWtnXLDA19T1c"
+                        alt="audio" class="w-[150px] rounded-[20px] ">
+                    <h2 class="font-[700] text-[#404040]">Arsenal Forever</h2>
+                    <h3 class="text-[#636363] ">Ayxan</h3> -->
+                </div>
+            </div>
+            <div class="w-full">
+                <input type="range" name="" id="range" value="0">
+            <p id="time">00:00</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-backward text-[25px] buttons"></i>
+                <i class="fa-solid fa-pause text-[25px] buttons" style="display: none;"></i>
+                <i class="fa-solid fa-play text-[25px] buttons"></i>
+                <i class="fa-solid fa-forward text-[25px] buttons"></i>
+            </div>
+        </div>
+    </div>
+    <script src="./data.js" type="module"></script>
+    <script src="./app.js" type="module"></script>
+</body>
+
+</html>
